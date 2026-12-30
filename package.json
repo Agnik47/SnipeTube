@@ -1,0 +1,43 @@
+{
+  "name": "com.soundsnip.panel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Search YouTube inside Premiere Pro, pick a few seconds and import just that sound.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig-build.json && vite build --watch false",
+    "build:debug": "node scripts/clean.mjs && tsc -p tsconfig-build.json && cross-env SOUNDSNIP_DEBUG=true vite build --watch false",
+    "test": "vitest run",
+    "check": "svelte-check --tsconfig ./tsconfig-build.json && tsc -p src/jsx/ppro/tsconfig.json --noEmit",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/setup.mjs --check",
+    "uninstall-panel": "node scripts/setup.mjs --uninstall"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.19.0",
+    "@babel/plugin-proposal-class-properties": "^7.16.0",
+    "@babel/plugin-syntax-dynamic-import": "^7.8.3",
+    "@babel/preset-env": "^7.19.0",
+    "@babel/preset-typescript": "^7.16.0",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@sveltejs/vite-plugin-svelte": "^5.1.0",
+    "@types/node": "^22.0.0",
+    "cross-env": "^7.0.3",
+    "rollup": "^4.42.0",
+    "sass": "^1.89.1",
+    "svelte": "^5.33.14",
+    "svelte-check": "^4.2.1",
+    "svelte-preprocess": "^6.0.3",
+    "types-for-adobe": "^7.2.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-cep-plugin": "^2.2.3",
+    "vitest": "^4.0.0"
+  }
+}
