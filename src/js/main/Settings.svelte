@@ -1,7 +1,11 @@
 <script lang="ts">
   import { app, saveSettings, settings } from "../lib/app.svelte";
+  import { version } from "../../shared/shared";
+  import Logo from "./Logo.svelte";
 
-  const UPDATE = 'python -m pip install -U "yt-dlp[default]"';
+  const update = $derived(
+    /[\\/]WinGet[\\/]/i.test(app.tools.ytdlp) ? "winget upgrade --id yt-dlp.yt-dlp -e" : 'python -m pip install -U "yt-dlp[default]"',
+  );
   // yt-dlp versions are dates, and old ones stop working when YouTube changes.
   const age = $derived.by(() => {
     const m = /^(\d{4})\.(\d{2})\.(\d{2})/.exec(app.toolVersion);
@@ -9,7 +13,7 @@
   });
   function copy() {
     const t = document.createElement("textarea");
-    t.value = UPDATE;
+    t.value = update;
     document.body.appendChild(t);
     t.select();
     document.execCommand("copy");
@@ -27,7 +31,7 @@
       <button class="btn" onclick={() => app.showFolder()}>Open folder</button>
     </div>
     <label class="check"><input type="checkbox" bind:checked={settings.addChannel} onchange={saveSettings} /> Add the channel's name to the file name</label>
-    <p>“SoundSnip sources.csv” in this folder lists the link behind every sound.</p>
+    <p>“SnipeTube sources.csv” in this folder lists the link behind every sound.</p>
   </div>
 
   <div class="group">
@@ -48,13 +52,15 @@
     </dl>
     <p>
       {age > 45 ? `yt-dlp is ${age} days old. ` : ""}If videos stop opening, update yt-dlp:
-      <code>{UPDATE}</code>
+      <code>{update}</code>
     </p>
     <div class="line">
       <button class="btn" onclick={copy}>Copy command</button>
       <button class="btn" onclick={() => app.checkTools()}>Check again</button>
     </div>
   </div>
+
+  <div class="about"><span><Logo /></span> SnipeTube {version}</div>
 </div>
 
 <style>
@@ -66,6 +72,16 @@
   .group {
     max-width: 460px;
     margin-bottom: 20px;
+  }
+  .about {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-dim);
+  }
+  .about span {
+    width: 18px;
+    height: 18px;
   }
   h2 {
     margin: 0 0 6px;

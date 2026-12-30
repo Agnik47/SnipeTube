@@ -5,18 +5,13 @@
   const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : `${n}`) + " views";
 </script>
 
-<div class="list">
+<div class="list" class:behind={app.openId}>
   {#if app.searchError}
     <p class="note error">{app.searchError}</p>
   {:else if app.searching && !app.results.length}
     <p class="note">Searching for “{app.searched}”…</p>
   {:else if app.searched && !app.results.length}
     <p class="note">Nothing found for “{app.searched}”. Try fewer words, or turn off “Sound effects only”.</p>
-  {:else if !app.searched && !app.openId}
-    <p class="note">
-      Search for a sound, a meme or a piece of music, or paste a YouTube link.<br />
-      Only the part you choose is saved.
-    </p>
   {/if}
 
   {#each app.results as r (r.id)}
@@ -45,8 +40,14 @@
 <style>
   .list {
     flex: 1 1 0;
-    min-height: 60px;
+    min-height: 42px; /* one result */
     overflow-y: auto;
+  }
+  /* Too short for both: the open sound matters more than the list behind it. */
+  @media (max-height: 300px) {
+    .list.behind {
+      display: none;
+    }
   }
   .note {
     margin: 0;

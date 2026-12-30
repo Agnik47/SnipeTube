@@ -1,4 +1,4 @@
-// The Node.js modules SoundSnip uses inside the panel, and nothing else.
+// The Node.js modules SnipeTube uses inside the panel, and nothing else.
 // In Premiere they come from CEP's require; in unit tests from Node itself.
 const load = (name: string): any => {
   const w = globalThis as any;

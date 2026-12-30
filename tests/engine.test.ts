@@ -4,10 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { freePath, logSource, rangeAsWav, safeName, saveClip } from "../src/js/lib/engine/clip";
-import { Cancelled, Job, run } from "../src/js/lib/engine/run";
+import { Cancelled, Job, run, ToolError } from "../src/js/lib/engine/run";
 import { canChunk, findTools } from "../src/js/lib/engine/tools";
 import { findSpans, nameSounds, PeakReader, readPeaks, tidy } from "../src/js/lib/engine/wave";
-import { explain, parseQuery, parseTime, watchUrl } from "../src/js/lib/engine/youtube";
+import { explain, parseQuery, parseTime, watchUrl, withLink } from "../src/js/lib/engine/youtube";
 
 describe("search box", () => {
   it("recognises YouTube links", () => {
@@ -89,6 +89,11 @@ describe("finding sounds", () => {
     const chapters = [{ start: 0, end: 5, title: "Intro" }, { start: 5, end: 9, title: "Drop" }];
     expect(nameSounds([{ start: 0, end: 9 }], chapters, 0, 9, "Song").map((s) => s.name)).toEqual(["Intro", "Drop"]);
   });
+  it("keeps the number separate from the name", () => {
+    const s = nameSounds([{ start: 0, end: 1 }, { start: 2, end: 3 }], [], 0, 4, "constructor");
+    expect(s.map((x) => [x.base, x.n, x.name])).toEqual([["constructor", 1, "constructor 1"], ["constructor", 2, "constructor 2"]]);
+    expect(nameSounds([{ start: 0, end: 1 }], [], 0, 4, "Boom")[0]).toMatchObject({ n: 0, name: "Boom" });
+  });
   it("reads samples split across odd-sized chunks", () => {
     const bytes = new Uint8Array(new Int16Array(160).fill(-16384).buffer);
     const r = new PeakReader(1);
@@ -96,6 +101,26 @@ describe("finding sounds", () => {
     r.push(bytes.slice(33, 34));
     r.push(bytes.slice(34));
     expect([...r.done()]).toEqual([0.5, 0.5]);
+  });
+});
+
+describe("dead audio links", () => {
+  const use = (good: number, error: () => Error = () => new ToolError("403 Forbidden")) => async (n: number) => {
+    if (n < good) throw error();
+    return n;
+  };
+  it("asks for a new link until one works, up to three in all", async () => {
+    let n = 0;
+    expect(await withLink(0, async () => ++n, use(2))).toBe(2);
+    n = 0;
+    await expect(withLink(0, async () => ++n, use(9))).rejects.toThrow(/403/);
+    expect(n).toBe(2);
+  });
+  it("doesn't retry what a new link can't fix", async () => {
+    let n = 0;
+    await expect(withLink(0, async () => ++n, use(9, () => new Error("disk full")))).rejects.toThrow(/disk/);
+    await expect(withLink(0, async () => ++n, use(9, () => new Cancelled()))).rejects.toBeInstanceOf(Cancelled);
+    expect(n).toBe(0);
   });
 });
 
@@ -110,7 +135,7 @@ describe("clips (real ffmpeg, local test tone)", () => {
   let dir = "";
   let src = "";
   beforeAll(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), "soundsnip-"));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "snipetube-"));
     src = path.join(dir, "source.webm");
     // 1 s of tone, 1 s quiet, repeated for 6 s, in the format YouTube serves.
     execFileSync(tools.ffmpeg, ["-v", "error", "-f", "lavfi", "-i", "sine=440:d=6:r=48000", "-af", "volume='if(lt(mod(t,2),1),1,0)':eval=frame", "-c:a", "libopus", src]);
@@ -160,7 +185,7 @@ describe("clips (real ffmpeg, local test tone)", () => {
   it("logs sources and defuses formulas", () => {
     logSource(dir, { file: "a.wav", title: '=cmd "x"', channel: "c", url: "u", license: "" });
     logSource(dir, { file: "b.wav", title: "t", channel: "c", url: "u", license: "CC" });
-    const rows = fs.readFileSync(path.join(dir, "SoundSnip sources.csv"), "utf8").trim().split("\r\n");
+    const rows = fs.readFileSync(path.join(dir, "SnipeTube sources.csv"), "utf8").trim().split("\r\n");
     expect(rows).toHaveLength(3);
     expect(rows[1]).toContain(`"'=cmd ""x"""`);
   });

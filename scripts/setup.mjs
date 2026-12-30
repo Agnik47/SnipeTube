@@ -1,4 +1,4 @@
-// build SoundSnip and make it available in Premiere Pro.
+// Build SnipeTube and make it available in Premiere Pro.
 //   npm run setup             build, allow unsigned panels, link into Premiere
 //   npm run doctor            report what is and isn't in place (changes nothing)
 //   npm run uninstall-panel   remove the link (settings are kept)
@@ -8,8 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ID = "com.soundsnip.panel";
-const CSXS = "CSXS.12"; // Premiere 2026 and 2027 use CEP 12
+const ID = "com.snipetube.panel";
+const CSXS = "CSXS.12"; // Premiere 25 and newer use CEP 12
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const built = path.join(root, "dist", "cep");
 const win = process.platform === "win32";
@@ -61,12 +61,12 @@ const check = () => {
     pass ? ok(yes) : bad(no);
     good = good && pass;
   };
-  console.log("\nSoundSnip install check");
+  console.log("\nSnipeTube install check");
   const files = ["CSXS/manifest.xml", "main/index.html", "jsx/index.js"];
   test(files.every((f) => fs.existsSync(path.join(built, f))), `built: ${built}`, "not built. Run: npm run setup");
-  test(linkedHere(), `linked: ${link}`, lstat(link) ? `${link} exists but isn't this copy of SoundSnip` : `not linked at ${link}. Run: npm run setup`);
+  test(linkedHere(), `linked: ${link}`, lstat(link) ? `${link} exists but isn't this copy of SnipeTube` : `not linked at ${link}. Run: npm run setup`);
   test(debugMode(), `unsigned panels allowed (${CSXS} PlayerDebugMode = 1)`, `unsigned panels not allowed (${CSXS}). Run: npm run setup`);
-  console.log(good ? "\nReady. Restart Premiere Pro, then open Window > Extensions > SoundSnip.\n" : "\nNot ready yet.\n");
+  console.log(good ? "\nReady. Restart Premiere Pro, then open Window > Extensions > SnipeTube.\n" : "\nNot ready yet.\n");
   return good;
 };
 
@@ -79,19 +79,19 @@ if (process.argv.includes("--check")) {
   process.exit(check() ? 0 : 1);
 } else if (process.argv.includes("--uninstall")) {
   const s = lstat(link);
-  if (!s) console.log("SoundSnip isn't linked; nothing to remove.");
+  if (!s) console.log("SnipeTube isn't linked; nothing to remove.");
   else if (!s.isSymbolicLink()) {
     console.error(`${link} is a real folder, not a link made by setup. Remove it with your ZXP installer.`);
     process.exit(1);
   } else {
     fs.unlinkSync(link);
-    console.log(`Removed ${link}\nSettings were kept in ${path.join(appData, "SoundSnip")}`);
+    console.log(`Removed ${link}\nSettings were kept in ${path.join(appData, "SnipeTube")}`);
     console.log(`Unsigned panels are still allowed (${CSXS} PlayerDebugMode).`);
   }
 } else {
   const s = lstat(link);
   if (s && !s.isSymbolicLink()) {
-    console.error(`Another copy of SoundSnip is installed at ${link}. Remove it first, then run setup again.`);
+    console.error(`Another copy of SnipeTube is installed at ${link}. Remove it first, then run setup again.`);
     process.exit(1);
   }
   execSync("npm run build", { cwd: root, stdio: "inherit" }); // the build also creates the link

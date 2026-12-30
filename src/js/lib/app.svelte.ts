@@ -1,9 +1,9 @@
 import { childProcess, fs, os } from "./cep/node";
 import { logSource, saveClip } from "./engine/clip";
-import { Cancelled, Job, run } from "./engine/run";
+import { Cancelled, Job, run, ToolError } from "./engine/run";
 import { canChunk, findTools, type Tools } from "./engine/tools";
 import { findSpans, nameSounds, PEAKS_PER_SEC, readPeaks, tidy, type Sound } from "./engine/wave";
-import { explain, openVideo, parseQuery, search, watchUrl, type Result, type Video } from "./engine/youtube";
+import { explain, openVideo, parseQuery, search, watchUrl, withLink, type Result, type Video } from "./engine/youtube";
 import { player } from "./player.svelte";
 import * as storage from "./storage";
 import { evalTS } from "./utils/bolt";
@@ -22,6 +22,7 @@ export const settings = $state(
     addChannel: true,
     sfx: true,
     volume: 0.8,
+    recent: [] as string[],
   }),
 );
 export const saveSettings = () => storage.save($state.snapshot(settings));
@@ -97,7 +98,17 @@ class App {
     const q = parseQuery(this.query);
     if (q.kind === "empty" || !this.ready) return;
     if (q.kind === "video") return this.open(q.id, false, q.at);
+    settings.recent = [q.text, ...settings.recent.filter((r) => typeof r === "string" && r.toLowerCase() !== q.text.toLowerCase())].slice(0, 6);
+    saveSettings();
     await this.runSearch(q.text, PAGE);
+  }
+  /** Back to the start page. */
+  home() {
+    this.searchJob?.cancel();
+    this.close();
+    this.query = this.searched = this.searchError = "";
+    this.results = [];
+    this.searching = this.canLoadMore = false;
   }
   loadMore() {
     return this.runSearch(this.searched, this.results.length + PAGE);
@@ -187,6 +198,17 @@ class App {
     }
   }
 
+  /** Get a new audio link for a video, and switch the open editor to it. */
+  private async renew(id: string, job?: Job): Promise<Video> {
+    const fresh = await openVideo(this.tools, id, job);
+    this.cache[id] = fresh;
+    if (this.video?.id === id && !job?.cancelled) {
+      this.video = fresh;
+      player.open(fresh.stream, this.tools);
+    }
+    return fresh;
+  }
+
   private async read(job: Job, at: number | null, autoplay: boolean) {
     const v = this.video!;
     const from = this.part * PART;
@@ -198,17 +220,27 @@ class App {
     this.reading = true;
     let drawn = 0;
     try {
-      const get = () =>
-        readPeaks(this.tools, v.stream, from, length, job, (p, n) => {
+      const short = (p: Float32Array) => p.length / PEAKS_PER_SEC < length - 2;
+      let partial: Float32Array | null = null;
+      const get = async (link: Video) => {
+        const p = await readPeaks(this.tools, link.stream, from, length, job, (p, n) => {
           if (job.cancelled || Date.now() - drawn < 120) return;
           drawn = Date.now();
           this.peaks = p;
           this.peaksRead = n;
         });
-      const short = (p: Float32Array) => p.length / PEAKS_PER_SEC < length - 2;
-      let peaks = await get();
-      if (short(peaks)) peaks = await get();
-      if (short(peaks) && !job.cancelled) this.say("YouTube only sent part of the audio. Open the video again to see the rest.", "warn");
+        if (!short(p)) return p;
+        if (p.length > (partial?.length ?? 0)) partial = p;
+        throw new ToolError("YouTube only sent part of the audio.");
+      };
+      let peaks: Float32Array;
+      try {
+        peaks = await withLink(v, () => this.renew(v.id, job), get);
+      } catch (e) {
+        if (!partial || job.cancelled) throw e;
+        peaks = partial;
+        this.say("YouTube only sent part of the audio. Open the video again to see the rest.", "warn");
+      }
       if (job.cancelled) return;
       this.peaks = peaks;
       this.peaksRead = peaks.length;
@@ -295,18 +327,7 @@ class App {
       });
     let file = "";
     try {
-      try {
-        file = await save(v.stream);
-      } catch {
-        // YouTube's audio links expire after a few hours, so get a new one and try once more.
-        const fresh = await openVideo(this.tools, v.id);
-        this.cache[v.id] = fresh;
-        if (this.video?.id === v.id) {
-          this.video = fresh;
-          player.open(fresh.stream, this.tools);
-        }
-        file = await save(fresh.stream);
-      }
+      file = await withLink(v, () => this.renew(v.id), (link) => save(link.stream));
     } catch (e) {
       delete this.cache[v.id];
       this.say(explain(e), "error");
@@ -330,7 +351,7 @@ class App {
   }
 
   chooseFolder() {
-    const r = (window as any).cep?.fs.showOpenDialogEx(false, true, "Where should SoundSnip save sounds?", settings.folder);
+    const r = (window as any).cep?.fs.showOpenDialogEx(false, true, "Where should SnipeTube save sounds?", settings.folder);
     if (r?.data?.length) {
       settings.folder = String(r.data[0]).replace(/^file:\/\/\/?/, "");
       saveSettings();

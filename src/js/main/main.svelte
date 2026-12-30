@@ -5,8 +5,10 @@
   import { csi, evalTS } from "../lib/utils/bolt";
   import Editor from "./Editor.svelte";
   import Icon from "./Icon.svelte";
+  import Logo from "./Logo.svelte";
   import Results from "./Results.svelte";
   import Settings from "./Settings.svelte";
+  import Welcome from "./Welcome.svelte";
 
   let showSettings = $state(false);
   let hostReady = $state(true);
@@ -36,6 +38,12 @@
     app.submit();
   }
 
+  function home() {
+    showSettings = false;
+    app.home();
+    box.focus();
+  }
+
   onMount(() => {
     app.init();
     box.focus();
@@ -53,6 +61,7 @@
 
 <div class="app">
   <form onsubmit={submit}>
+    <button class="home" type="button" title="SnipeTube start page" aria-label="Start page" onclick={home}><Logo /></button>
     <input
       class="field"
       bind:this={box}
@@ -62,23 +71,27 @@
       spellcheck="false"
     />
     <button class="btn" type="submit" disabled={!app.ready || !app.query.trim()}>Search</button>
+    <label class="only" title="Adds “sound effect” to your search"><input type="checkbox" bind:checked={settings.sfx} onchange={saveSettings} /> Sound effects only</label>
     <button class="icon" type="button" class:on={showSettings} title="Settings" aria-pressed={showSettings} onclick={() => (showSettings = !showSettings)}>
       <Icon name="gear" />
     </button>
   </form>
 
   {#if !hostReady}
-    <div class="banner">SoundSnip can't talk to Premiere. Open the panel's menu and choose Refresh.</div>
+    <div class="banner">SnipeTube can't talk to Premiere. Open the panel's menu and choose Refresh.</div>
   {/if}
   {#if !app.ready && !showSettings}
-    <div class="banner">SoundSnip needs yt-dlp and ffmpeg. <button class="btn" onclick={() => (showSettings = true)}>See what's missing</button></div>
+    <div class="banner">SnipeTube needs yt-dlp and ffmpeg. <button class="btn" onclick={() => (showSettings = true)}>See what's missing</button></div>
   {/if}
 
   {#if showSettings}
     <Settings />
   {:else}
-    <label class="only"><input type="checkbox" bind:checked={settings.sfx} onchange={saveSettings} /> Sound effects only</label>
-    <Results />
+    {#if app.searched}
+      <Results />
+    {:else if !app.openId}
+      <Welcome onpick={(text) => ((app.query = text), app.submit())} />
+    {/if}
     {#if app.openId}<Editor />{/if}
   {/if}
 
@@ -97,14 +110,29 @@
     height: 100vh;
     box-sizing: border-box;
     padding: 8px;
+    overflow-y: auto; /* last resort for a panel only a few rows high */
   }
   form {
     display: flex;
+    flex: none;
+    flex-wrap: wrap;
     gap: 6px;
     align-items: center;
   }
+  .home {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+  }
+  .home:hover {
+    background: var(--surface-2);
+  }
   form .field {
-    flex: 1;
+    flex: 1 1 120px;
   }
   .on {
     color: var(--cut);
@@ -113,14 +141,23 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    align-self: flex-start;
+    margin: 0 4px;
+    white-space: nowrap;
     color: var(--text-dim);
+  }
+  @media (max-width: 479px) {
+    .only {
+      order: 1;
+      flex-basis: 100%;
+      margin: 2px 0 0;
+    }
   }
   .only input {
     margin: 0;
     accent-color: var(--text-dim);
   }
   .banner {
+    flex: none;
     padding: 6px 8px;
     border-radius: 4px;
     background: var(--surface);

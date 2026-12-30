@@ -120,7 +120,7 @@ const cell = (s: string) => `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g,
 
 /** Keep a list of where every sound came from, for credits and copyright checks. */
 export function logSource(folder: string, row: { file: string; title: string; channel: string; url: string; license: string }) {
-  const file = path.join(folder, "SoundSnip sources.csv");
+  const file = path.join(folder, "SnipeTube sources.csv");
   const head = fs.existsSync(file) ? "" : "\uFEFFfile,video,channel,link,license,date\r\n";
   const date = new Date().toISOString().slice(0, 10);
   const line = [path.basename(row.file), row.title, row.channel, row.url, row.license || "not stated", date].map(cell).join(",");

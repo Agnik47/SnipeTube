@@ -23,7 +23,7 @@ const isMetaPackage = process.env.ZIP_PACKAGE === "true";
 const isPackage = process.env.ZXP_PACKAGE === "true" || isMetaPackage;
 const isServe = process.env.SERVE_PANEL === "true";
 const action = process.env.BOLT_ACTION;
-const isDebug = process.env.SOUNDSNIP_DEBUG === "true" && !isPackage;
+const isDebug = process.env.SNIPETUBE_DEBUG === "true" && !isPackage;
 
 let input: { [key: string]: string } = {};
 cepConfig.panels.map((panel) => {
@@ -52,7 +52,7 @@ if (action) runAction(config, action);
  * panel, so only builds that ask for it (npm run build:debug) keep the file.
  */
 const stripDebugPort = (): Plugin => ({
-  name: "soundsnip-strip-debug-port",
+  name: "snipetube-strip-debug-port",
   enforce: "post",
   generateBundle(_, bundle) {
     if (!isDebug) delete bundle[".debug"];

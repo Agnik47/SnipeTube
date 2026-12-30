@@ -11,6 +11,8 @@
 
   const length = $derived(Math.max(0, app.end - app.start));
   const known = $derived(app.results.find((r) => r.id === app.openId));
+  // When every sound is named after the video, the numbers alone tell them apart.
+  const numbersOnly = $derived(app.sounds.length > 1 && app.sounds.every((s) => s.n && s.base === app.sounds[0].base));
   const cc = $derived(/creative commons/i.test(app.video?.license ?? ""));
 
   $effect(() => {
@@ -21,7 +23,7 @@
   });
 </script>
 
-<section>
+<section class:alone={!app.searched}>
   <div class="head">
     <div class="title" title={app.video?.title ?? known?.title}>{app.video?.title ?? known?.title ?? "Opening video…"}</div>
     {#if app.video}
@@ -75,7 +77,15 @@
     {#if app.sounds.length > 1}
       <div class="chips" bind:this={chips}>
         {#each app.sounds as s, i}
-          <button class:current={i === app.current} title={`${(s.end - s.start).toFixed(2)} s`} onclick={() => app.pick(i)}>{s.name}</button>
+          <button
+            class:current={i === app.current}
+            class:number={numbersOnly}
+            title={`${s.name} (${(s.end - s.start).toFixed(2)} s)`}
+            aria-label={s.name}
+            onclick={() => app.pick(i)}
+          >
+            {#if !numbersOnly}<span>{s.base}</span>{/if}{#if s.n}<b>{s.n}</b>{/if}
+          </button>
         {/each}
       </div>
     {/if}
@@ -97,7 +107,7 @@
     <div class="foot">
       <label><input type="checkbox" bind:checked={settings.place} onchange={saveSettings} /> Place at playhead</label>
       {#if app.video}
-        <span title="SoundSnip can't tell whether a video's owner allows reuse. Check before publishing.">
+        <span title="SnipeTube can't tell whether a video's owner allows reuse. Check before publishing.">
           {cc ? "Creative Commons: credit the creator" : "No reuse licence stated"}
         </span>
       {/if}
@@ -106,13 +116,26 @@
 </section>
 
 <style>
+  /* In a small panel the waveform and the list of sounds give up height; the
+     buttons and the Import row never do, so they can't be pushed out of view. */
   section {
-    flex: none;
+    flex: 0 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding-top: 8px;
     border-top: 1px solid var(--border);
+  }
+  /* Opened from a link, with no results above: the waveform takes the room. */
+  .alone {
+    flex: 1 1 auto;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .alone :global(.wave) {
+    flex-grow: 1;
+    max-height: 320px;
   }
   .head,
   .bar,
@@ -120,6 +143,7 @@
   .foot,
   .parts {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 4px;
   }
@@ -163,20 +187,37 @@
   }
   .chips {
     display: flex;
+    flex: 0 2 auto;
     flex-wrap: wrap;
     gap: 4px;
-    max-height: 78px;
+    min-height: 24px;
+    max-height: 80px;
     overflow-y: auto;
   }
   .chips button {
+    display: flex;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 24px;
     max-width: 180px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    align-items: center;
     white-space: nowrap;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 2px 8px;
+    padding: 0 8px;
+  }
+  .chips span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chips b {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .chips .number {
+    min-width: 30px;
+    justify-content: center;
   }
   .chips button:hover {
     border-color: var(--text-dim);

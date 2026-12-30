@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 320 160" width="1280" height="640">
+<title>Choosing the exact part on a timeline</title>
+
+<g id="timeline"><rect x="8" y="102" width="304" height="40" rx="4" fill="#191919"/><path d="M19 117v10M25 115v14M31 116.5v11M97 111v22M103 114.5v15M109 114.5v15M115 111.5v21M121 108.5v27M127 113v18M133 115v14M139 116.5v11M145 114v16M151 110v24M157 108v28M163 111.5v21M169 114.5v15M175 116.5v11M181 117.5v9M187 116v12M193 113v18M199 109v26M205 112v20M211 115v14M217 117v10M223 114v16M229 111v22M235 113.5v17M241 116.5v11M247 114.5v15M253 111.5v21M259 114v16M265 116v12M271 117.5v9M277 116.5v11M283 117v10M289 115v14M295 116.5v11M301 113.5v17M307 110.5v23" fill="none" stroke="#4d4d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="selection"><rect x="35" y="102" width="62" height="40" fill="#ffb224" fill-opacity=".18"/><path d="M40 114.5v15M46 114.5v15M52 111.5v21M58 108.5v27M64 113v18M70 115v14M76 116.5v11M82 114v16M88 110v24" fill="none" stroke="#ffb224" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 102h2.5v40h-2.5zM94.5 102h2.5v40h-2.5zM35 102h10l-10 10zM97 102h-10l10 10z" fill="#ffb224"/></g>
+<g id="bird-group" transform="translate(16 0)">
+<g id="bird">
+<g id="legs"><path d="M176 85l5 9-4 8h-8m8 0h4M191 84l5 9-4 9h-8m8 0h4" fill="none" stroke="#8d7550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="body"><path d="M145 34C147 46 152 68 162 78C176 92 204 89 215 77L238 74C227 59 213 47 194 41C182 37.5 174 36 165 31Z" fill="#c4a982"/><path d="M147 42C153 54 152 68 162 78C176 92 204 89 215 77C196 80 178 76 170 64C164 55 160 46 147 42Z" fill="#efe3cd"/></g>
+<g id="wing"><path d="M170 47C186 43 210 55 238 74C214 77 190 76 178 66C171 60 168 53 170 47Z" fill="#6e5638"/><path d="M177 52C193 52 210 60 226 70M181 61C192 64 204 68 214 71" fill="none" stroke="#efe3cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head" transform="rotate(-24 157 40)">
+<g id="beak"><path d="M143 27.5L88.5 61.5Q87 64.5 90.5 64.5L145 38.5Z" fill="#8d7550"/></g><ellipse cx="154.5" cy="30.5" rx="13.800" ry="13.6" fill="#c4a982"/><path d="M145 22.5C150 15.5 161 14.5 166.5 23" fill="none" stroke="#6e5638" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M161 32L167 33" fill="none" stroke="#6e5638" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="eye"><circle cx="154" cy="30" r="3.7" fill="#1b1510"/><circle cx="155.2" cy="28.7" r="1.2" fill="#fff"/></g></g></g></g>
+</svg>

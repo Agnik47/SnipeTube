@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 320 184" width="1280" height="736">
+<title>Finished, with a tick</title>
+<ellipse cx="184" cy="104" rx="34" ry="3" fill="#000" fill-opacity=".18"/>
+<g id="bird">
+<g id="legs"><path d="M176 85l5 9-4 8h-8m8 0h4M191 84l5 9-4 9h-8m8 0h4" fill="none" stroke="#8d7550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="body"><path d="M145 34C147 46 152 68 162 78C176 92 204 89 215 77L238 74C227 59 213 47 194 41C182 37.5 174 36 165 31Z" fill="#c4a982"/><path d="M147 42C153 54 152 68 162 78C176 92 204 89 215 77C196 80 178 76 170 64C164 55 160 46 147 42Z" fill="#efe3cd"/></g>
+<g id="wing"><path d="M170 47C186 43 210 55 238 74C214 77 190 76 178 66C171 60 168 53 170 47Z" fill="#6e5638"/><path d="M177 52C193 52 210 60 226 70M181 61C192 64 204 68 214 71" fill="none" stroke="#efe3cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head" transform="rotate(18 157 40)">
+<g id="beak"><path d="M143 27.5L88.5 61.5Q87 64.5 90.5 64.5L145 38.5Z" fill="#8d7550"/></g><ellipse cx="154.5" cy="30.5" rx="13.800" ry="13.6" fill="#c4a982"/><path d="M145 22.5C150 15.5 161 14.5 166.5 23" fill="none" stroke="#6e5638" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="eye"><path d="M150 31.5Q154 26 158 31.5" fill="none" stroke="#1b1510" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="tick"><circle cx="92" cy="16" r="21" fill="#ffb224"/><path d="M82 17l7 7 13-14" fill="none" stroke="#2b1c00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,8 +1,10 @@
 {
-  "name": "com.soundsnip.panel",
+  "name": "com.snipetube.panel",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search YouTube inside Premiere Pro, pick a few seconds and import just that sound.",
+  "license": "MIT",
+  "repository": "github:Agnik47/SnipeTube",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || >=24"
@@ -10,7 +12,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/clean.mjs && tsc -p tsconfig-build.json && vite build --watch false",
-    "build:debug": "node scripts/clean.mjs && tsc -p tsconfig-build.json && cross-env SOUNDSNIP_DEBUG=true vite build --watch false",
+    "build:debug": "node scripts/clean.mjs && tsc -p tsconfig-build.json && cross-env SNIPETUBE_DEBUG=true vite build --watch false",
     "test": "vitest run",
     "check": "svelte-check --tsconfig ./tsconfig-build.json && tsc -p src/jsx/ppro/tsconfig.json --noEmit",
     "setup": "node scripts/setup.mjs",

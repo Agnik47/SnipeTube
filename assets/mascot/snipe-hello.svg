@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 320 184" width="1280" height="736">
+<title>Waving hello</title>
+<ellipse cx="184" cy="104" rx="34" ry="3" fill="#000" fill-opacity=".18"/>
+<g id="bird">
+<g id="legs"><path d="M176 85l5 9-4 8h-8m8 0h4M191 84l5 9-4 9h-8m8 0h4" fill="none" stroke="#8d7550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="body"><path d="M145 34C147 46 152 68 162 78C176 92 204 89 215 77L238 74C227 59 213 47 194 41C182 37.5 174 36 165 31Z" fill="#c4a982"/><path d="M147 42C153 54 152 68 162 78C176 92 204 89 215 77C196 80 178 76 170 64C164 55 160 46 147 42Z" fill="#efe3cd"/></g>
+<g id="wing" transform="rotate(24 184 58)"><path d="M172 60C164 42 168 14 190 -8C202 10 208 36 200 58C194 70 178 71 172 60Z" fill="#6e5638"/><path d="M180 54C177 38 180 20 189 6M190 56C192 42 193 28 191 16" fill="none" stroke="#efe3cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head" transform="rotate(26 157 40)">
+<g id="beak"><path d="M143 26.5L88 53Q86 56 89.5 56.5L146 34Z" fill="#8d7550"/><path d="M143 33L94 68Q93 71 96.5 70.5L146 40Z" fill="#75603f"/></g><ellipse cx="154.5" cy="30.5" rx="13.800" ry="13.6" fill="#c4a982"/><path d="M145 22.5C150 15.5 161 14.5 166.5 23" fill="none" stroke="#6e5638" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="eye"><path d="M150 31.5Q154 26 158 31.5" fill="none" stroke="#1b1510" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="wave-lines"><path d="M226 -2q8 6 9 16M236 -10q12 9 13 24" fill="none" stroke="#9a9a9a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

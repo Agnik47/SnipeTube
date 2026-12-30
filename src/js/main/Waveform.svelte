@@ -175,7 +175,7 @@
   onMount(() => {
     const size = () => {
       width = Math.max(50, canvas.clientWidth);
-      height = Math.max(50, canvas.clientHeight);
+      height = Math.max(30, canvas.clientHeight);
     };
     const ro = new ResizeObserver(size);
     ro.observe(canvas);
@@ -185,6 +185,7 @@
   });
 </script>
 
+<div class="wave">
 <canvas
   bind:this={canvas}
   onpointerdown={down}
@@ -194,12 +195,20 @@
   onpointerleave={() => (hover = -1)}
   aria-label="Waveform. Click a sound to hear it, or drag to choose a range."
 ></canvas>
+</div>
 
 <style>
+  div {
+    position: relative;
+    flex: 0 1 116px;
+    min-height: 44px;
+  }
   canvas {
-    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 116px;
+    height: 100%;
     background: var(--well);
     border-radius: 4px;
     touch-action: none;

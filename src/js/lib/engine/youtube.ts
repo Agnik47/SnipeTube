@@ -1,4 +1,4 @@
-import { run, ToolError, type Job } from "./run";
+import { Cancelled, run, ToolError, type Job } from "./run";
 import type { Tools } from "./tools";
 
 export type Result = { id: string; title: string; channel: string; duration: number; views: number };
@@ -99,6 +99,23 @@ export async function openVideo(tools: Tools, id: string, job?: Job): Promise<Vi
     chapters: (v.chapters || []).map((c: any) => ({ start: +c.start_time || 0, end: +c.end_time || 0, title: String(c.title || "") })),
     openedAt: Date.now(),
   };
+}
+
+/**
+ * Use a video's audio link, swapping in a new one if YouTube refuses it. Some
+ * links are dead on arrival and all expire within hours; the same link never
+ * recovers, but a new one nearly always works.
+ */
+export async function withLink<V, T>(video: V, renew: () => Promise<V>, use: (v: V) => Promise<T>, tries = 3): Promise<T> {
+  for (let n = 1; ; n++) {
+    try {
+      return await use(video);
+    } catch (e) {
+      // Only a tool failing is worth a new link; a full disk, say, is not.
+      if (n >= tries || e instanceof Cancelled || !(e instanceof ToolError) || /Could not start/.test(e.message)) throw e;
+      video = await renew();
+    }
+  }
 }
 
 /** Turn a tool's error text into something worth showing. */

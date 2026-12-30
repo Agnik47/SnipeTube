@@ -3,8 +3,8 @@ import { version } from "./package.json";
 
 const config: CEP_Config = {
   version,
-  id: "com.soundsnip.panel", 
-  displayName: "SoundSnip", 
+  id: "com.snipetube.panel", 
+  displayName: "SnipeTube", 
   symlink: "local",
   port: 3010,
   servePort: 5010,
@@ -29,12 +29,12 @@ const config: CEP_Config = {
     {
       mainPath: "./main/index.html",
       name: "main",
-      panelDisplayName: "SoundSnip", 
+      panelDisplayName: "SnipeTube", 
       autoVisible: true,
       width: 560,
       height: 460,
       minWidth: 320,
-      minHeight: 420,
+      minHeight: 240,
     },
   ],
   build: {
@@ -44,7 +44,7 @@ const config: CEP_Config = {
   zxp: {
     country: "US",
     province: "CA",
-    org: "SoundSnip",
+    org: "SnipeTube",
     // Only protects the throwaway self-signed certificate made for each build.
     password: "password",
     tsa: [

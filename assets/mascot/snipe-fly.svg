@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 320 184" width="1280" height="736">
+<title>Flying</title>
+
+<g id="bird" transform="rotate(8 190 60) translate(0 14)">
+<g id="wing-far" transform="translate(18 0) rotate(8 170 50)"><path d="M160 52C146 36 146 14 160 -6C176 8 184 30 182 50C176 60 166 60 160 52Z" fill="#a88c64"/></g>
+<g id="legs"><path d="M184 84l22 9 7-2M192 82l22 8 7-3" fill="none" stroke="#8d7550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="body"><path d="M145 34C147 46 152 68 162 78C176 92 204 89 215 77L238 74C227 59 213 47 194 41C182 37.5 174 36 165 31Z" fill="#c4a982"/><path d="M147 42C153 54 152 68 162 78C176 92 204 89 215 77C196 80 178 76 170 64C164 55 160 46 147 42Z" fill="#efe3cd"/></g>
+<g id="wing" transform="translate(16 2) rotate(26 184 58)"><path d="M172 60C164 42 168 14 190 -8C202 10 208 36 200 58C194 70 178 71 172 60Z" fill="#6e5638"/><path d="M180 54C177 38 180 20 189 6M190 56C192 42 193 28 191 16" fill="none" stroke="#efe3cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head" transform="rotate(24 157 40)">
+<g id="beak"><path d="M143 27.5L88.5 61.5Q87 64.5 90.5 64.5L145 38.5Z" fill="#8d7550"/></g><ellipse cx="154.5" cy="30.5" rx="13.800" ry="13.6" fill="#c4a982"/><path d="M145 22.5C150 15.5 161 14.5 166.5 23" fill="none" stroke="#6e5638" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M161 32L167 33" fill="none" stroke="#6e5638" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="eye"><circle cx="154" cy="30" r="3.7" fill="#1b1510"/><circle cx="155.2" cy="28.7" r="1.2" fill="#fff"/></g></g></g>
+</svg>

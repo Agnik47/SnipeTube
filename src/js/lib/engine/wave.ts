@@ -127,7 +127,8 @@ export function findSpans(peaks: Float32Array, gap = 0.25, shortest = 0.05): Spa
   }));
 }
 
-export type Sound = Span & { name: string };
+/** `n` numbers sounds that share a `base` name; 0 means the name is unique. */
+export type Sound = Span & { name: string; base: string; n: number };
 
 const placeholder = (t: string) => !t.trim() || /^<?untitled chapter/i.test(t);
 
@@ -139,7 +140,7 @@ export function nameSounds(spans: Span[], chapters: Chapter[], offset: number, l
     .filter((c) => c.end - c.start > 0.05);
 
   // No quiet gaps (music, talking) but there are chapters: cut at the chapters instead.
-  if (spans.length <= 1 && real.length > 1) return real.map((c) => ({ start: c.start, end: c.end, name: tidy(c.title) }));
+  if (spans.length <= 1 && real.length > 1) return number(real.map((c) => ({ start: c.start, end: c.end, base: tidy(c.title) })));
 
   const named = spans.map((s) => {
     let best = "";
@@ -151,14 +152,19 @@ export function nameSounds(spans: Span[], chapters: Chapter[], offset: number, l
         best = c.title;
       }
     }
-    return { ...s, name: tidy(best || title) };
+    return { ...s, base: tidy(best || title) };
   });
-  const total: Record<string, number> = {};
-  named.forEach((s) => (total[s.name] = (total[s.name] || 0) + 1));
-  const seen: Record<string, number> = {};
-  return named.map((s) => {
-    seen[s.name] = (seen[s.name] || 0) + 1;
-    return total[s.name] > 1 ? { ...s, name: `${s.name} ${seen[s.name]}` } : s;
+  return number(named);
+}
+
+function number(sounds: (Span & { base: string })[]): Sound[] {
+  const total = new Map<string, number>();
+  sounds.forEach((s) => total.set(s.base, (total.get(s.base) ?? 0) + 1));
+  const seen = new Map<string, number>();
+  return sounds.map((s) => {
+    const n = (seen.get(s.base) ?? 0) + 1;
+    seen.set(s.base, n);
+    return total.get(s.base)! > 1 ? { ...s, n, name: `${s.base} ${n}` } : { ...s, n: 0, name: s.base };
   });
 }
 
